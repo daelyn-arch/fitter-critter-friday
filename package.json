@@ -1,0 +1,27 @@
+{
+  "name": "fitter-critter-friday",
+  "version": "1.0.0",
+  "description": "Fitter Critter Friday - Critical Role fitness video generator",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render FitterCritterFriday out/fitter-critter-friday.mp4",
+    "build:stats": "remotion render StatsBreakdown out/stats-breakdown.mp4",
+    "build:exercises": "remotion render ExerciseAssignment out/exercise-assignment.mp4",
+    "build:workout": "remotion render WorkoutSegment out/workout-segment.mp4",
+    "build:all": "npm run build:stats && npm run build:exercises && npm run build:workout",
+    "build:overlay-stats": "remotion render StatsBreakdown out/stats-overlay.webm --codec=vp8 --image-format=png",
+    "build:overlay-exercises": "remotion render ExerciseAssignment out/exercises-overlay.webm --codec=vp8 --image-format=png",
+    "build:overlay-workout": "remotion render WorkoutSegment out/workout-overlay.webm --codec=vp8 --image-format=png",
+    "build:overlays": "npm run build:overlay-stats && npm run build:overlay-exercises && npm run build:overlay-workout"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.434",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.434"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
